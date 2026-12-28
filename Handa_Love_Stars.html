@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d1c">
+<title>إلى هاندا، من قلبي ♥</title>
+<style>
+:root{--gold:#f4d18a;--rose:#d98e9f;--ink:#090d1c;--ivory:#fff4e7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--ivory);font-family:Georgia,"Times New Roman",serif}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#26314b 0%,#121b30 38%,#090d1c 78%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.65;background-image:radial-gradient(1px 1px at 10% 16%,#fff 99%,transparent),radial-gradient(2px 2px at 83% 12%,#f4d18a 99%,transparent),radial-gradient(1px 1px at 24% 48%,#fff 99%,transparent),radial-gradient(1px 1px at 75% 66%,#fff 99%,transparent),radial-gradient(2px 2px at 47% 88%,#f4d18a 99%,transparent),radial-gradient(1px 1px at 91% 83%,#fff 99%,transparent)}
+.wrap{position:relative;width:min(100%,500px);min-height:100svh;margin:auto;padding:26px 22px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.screen{display:none;width:100%;min-height:calc(100svh - 56px);flex-direction:column;align-items:center;justify-content:center}
+.screen.active{display:flex}
+.kicker{font:10px Arial,sans-serif;letter-spacing:4px;color:var(--gold);margin-bottom:15px}
+h1{font-size:clamp(30px,8vw,42px);font-weight:400;line-height:1.5;margin:0;color:var(--ivory)}
+p{font-size:15px;line-height:2;color:#d9d9df}
+.rule{width:55px;height:1px;background:var(--gold);margin:22px auto}
+.moon{width:112px;height:112px;border-radius:50%;margin:28px auto 20px;background:radial-gradient(circle at 35% 30%,#fff7d9,#e6c27f 55%,#a77a48);box-shadow:0 0 35px #e8c47a55,0 0 90px #e8c47a22;position:relative}
+.moon:after{content:"";position:absolute;width:104px;height:104px;border-radius:50%;background:#172039;top:-9px;left:25px}
+.sub{max-width:300px;margin:0 auto 26px}
+input{width:230px;padding:13px 18px;border:1px solid #f4d18a66;border-radius:30px;background:#ffffff0d;color:white;text-align:center;font:16px Arial;outline:none}
+input::placeholder{color:#b7b6c2}
+button{font:14px Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gold-btn{border:0;border-radius:30px;padding:13px 30px;margin-top:14px;background:linear-gradient(120deg,#f6dfa9,#d5a75e);color:#1c1c2a;font-weight:bold;box-shadow:0 8px 24px #0005}
+.error{height:24px;color:#f0aeb8;font:12px Arial;margin-top:8px}
+.heading-small{font-size:26px;margin:0 0 8px}
+.progress{font:12px Arial;color:#d9c49c;margin:7px 0 12px}
+.sky{width:min(100%,370px);height:390px;position:relative;flex:none}
+.star{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:0;padding:7px;background:transparent;color:#626b83;font-size:27px;line-height:1;box-shadow:none;transition:.3s}
+.star.lit{color:#f8d98f;text-shadow:0 0 9px #ffe2a2,0 0 24px #e9b85b;transform:translate(-50%,-50%) scale(1.25)}
+.star:disabled{opacity:1}
+.message{min-height:68px;max-width:340px;margin:8px auto 0;font-size:17px;line-height:2;color:#fff0df}
+.small-note{font:10px Arial;letter-spacing:1px;color:#9da6b8;margin-top:auto;padding-top:16px}
+.heart-art{width:min(90vw,350px);height:280px;margin:6px auto 8px;overflow:visible}
+.heart-art path{fill:none;stroke:#e8c47a;stroke-width:1.5;stroke-linecap:round}
+.heart-art circle{fill:#f4d18a;filter:drop-shadow(0 0 5px #f4d18a)}
+.end-copy{font-size:19px;line-height:1.9;margin:0;color:#fff0df}
+.question{font:14px Arial;color:#e6cda0;margin:14px 0}
+.actions{display:flex;gap:12px}
+.actions button{border:1px solid #eacb8d;background:#eacb8d;color:#17182a;border-radius:30px;padding:11px 27px;font-weight:bold}
+.actions button+button{background:transparent;color:#f5dfb7}
+.final-heart{font-size:65px;color:#e9b8b8;text-shadow:0 0 35px #e18eaa;margin-bottom:20px}
+.signature{font:11px Arial;letter-spacing:2px;color:#d8bd91;margin-top:30px}
+@media(max-height:720px){.sky{height:315px}.heart-art{height:220px}.screen{min-height:calc(100svh - 56px)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="screen active" id="welcome">
+<div class="kicker">A LITTLE UNIVERSE FOR YOU</div>
+<h1>إلى هاندا<br>في مكانٍ بين النجوم</h1>
+<div class="moon"></div>
+<p class="sub">حضّرتلك سما صغيرة…<br>كل نجمة فيها كلمة من قلبي ليكي.</p>
+<div class="rule"></div>
+<input id="pass" type="password" inputmode="numeric" placeholder="كلمة السر" aria-label="كلمة السر">
+<button class="gold-btn" id="enter">افتحي رسالتك ✦</button>
+<div class="error" id="error"></div>
+</section>
+
+<section class="screen" id="sky">
+<div class="kicker">OUR LITTLE CONSTELLATION</div>
+<h2 class="heading-small">اختاري نجمة يا هاندا</h2>
+<div class="progress" id="count">٠ / ١٠ نجوم</div>
+<div class="sky" id="stars"></div>
+<div class="message" id="message">المسي أول نجمة… وخلي الحكاية تبدأ ✨</div>
+<div class="small-note">TEN STARS · ONE HEART</div>
+</section>
+
+<section class="screen" id="ending">
+<div class="kicker">MADE OF A THOUSAND LITTLE MOMENTS</div>
+<h2 class="heading-small">كل نجمة كانت بتقول حاجة…</h2>
+<svg class="heart-art" viewBox="0 0 350 280" aria-label="قلب من النجوم">
+<path d="M175 255 C145 225 24 145 24 83 C24 18 106 7 175 78 C244 7 326 18 326 83 C326 145 205 225 175 255Z"/>
+<g>
+<circle cx="175" cy="255" r="4"/><circle cx="24" cy="83" r="4"/><circle cx="76" cy="28" r="3"/><circle cx="130" cy="39" r="3"/><circle cx="175" cy="78" r="4"/><circle cx="220" cy="39" r="3"/><circle cx="274" cy="28" r="3"/><circle cx="326" cy="83" r="4"/><circle cx="54" cy="145" r="3"/><circle cx="296" cy="145" r="3"/><circle cx="111" cy="193" r="3"/><circle cx="239" cy="193" r="3"/>
+</g></svg>
+<p class="end-copy">من بين كل الناس،<br>قلبي اختارك إنتِ ❤️</p>
+<div class="question">هاندا… نكمّل سنة 2027 سوا؟</div>
+<div class="actions"><button id="yes">طبعًا ❤️</button><button id="sure">من غير تفكير ✨</button></div>
+</section>
+
+<section class="screen" id="final">
+<div class="final-heart">♥</div>
+<div class="kicker">MY FAVORITE PERSON</div>
+<h1>كل سنة وإنتِ<br>أجمل حكاياتي يا هاندا</h1>
+<div class="rule"></div>
+<p>دي مش آخر نجمة…<br>دي بداية سنين كتير حلوة لينا سوا.</p>
+<div class="signature">WITH LOVE, ALWAYS</div>
+</section>
+</main>
+<script>
+(()=> {
+const PASSWORD='2027';
+const messages=[
+'من أول ما عرفتك، وفي حاجة جوايا بتقول إنك مختلفة.',
+'ضحكتك من الحاجات اللي نفسي تفضل في أيامي دايمًا.',
+'أحلى تفاصيل يومي هي التفاصيل اللي بتكون معاكي.',
+'وجودك جنبي بيخلّي الدنيا أهدى وأحنّ.',
+'مش محتاجين كل يوم يبقى مثالي… كفاية إننا سوا.',
+'كل ذكرى صغيرة بينا ليها مكان كبير في قلبي.',
+'لو هختار من الأول، هختارك إنتِ من غير تردد.',
+'نفسي أفضل سبب في ضحكتك، زي ما إنتِ سبب في ضحكتي.',
+'لسه قدامنا حكايات وأماكن وذكريات كتير.',
+'وأهم حاجة عايزك تعرفيها: أنا مبسوط إنك في حياتي ❤️'
+];
+const positions=[[15,17],[34,11],[63,14],[84,22],[22,43],[51,35],[78,48],[14,73],[49,79],[84,76]];
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+$('enter').addEventListener('click',()=>{
+ if($('pass').value===PASSWORD){$('error').textContent='';show('sky');makeStars()}
+ else{$('error').textContent='كلمة السر مش صحيحة، جرّبي تاني ❤️';$('pass').focus()}
+});
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
+let opened=0;
+function makeStars(){
+ const field=$('stars');field.replaceChildren();
+ positions.forEach(([x,y],i)=>{
+  const b=document.createElement('button');b.type='button';b.className='star';b.textContent='✦';
+  b.style.setProperty('--x',x+'%');b.style.setProperty('--y',y+'%');b.setAttribute('aria-label','النجمة '+(i+1));
+  b.addEventListener('click',()=>{
+   if(b.disabled)return;b.disabled=true;b.classList.add('lit');opened++;
+   $('count').textContent=opened+' / ١٠ نجوم';$('message').textContent=messages[i];
+   if(opened===10)setTimeout(()=>show('ending'),1500);
+  });field.appendChild(b);
+ });
+}
+function accept(){show('final')}
+$('yes').addEventListener('click',accept);$('sure').addEventListener('click',accept);
+})();
+</script>
+</body>
+</html>
